@@ -22,10 +22,11 @@ import {
 } from "../lib/workspace.js";
 import fs from "fs/promises";
 import path from "path";
+import { fileURLToPath } from "url";
 
 // Default output root within the TypeAgent repo
 const AGENTS_DIR = path.resolve(
-    new URL(import.meta.url).pathname,
+    fileURLToPath(new URL(import.meta.url)),
     "../../../../../../packages/agents",
 );
 
