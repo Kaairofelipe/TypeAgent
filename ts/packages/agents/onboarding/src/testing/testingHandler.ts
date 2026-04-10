@@ -180,7 +180,7 @@ async function handleRunTests(
     // Use `packageAgent --register` (phase 7) or add manually and restart TypeAgent.
     let dispatcherSession: Awaited<ReturnType<typeof createTestDispatcher>> | undefined;
     try {
-        dispatcherSession = await createTestDispatcher();
+        dispatcherSession = await createTestDispatcher(integrationName);
     } catch (err: any) {
         return {
             error:
@@ -463,7 +463,7 @@ function getExternalAppAgentProviders(instanceDir: string) {
     ];
 }
 
-async function createTestDispatcher() {
+async function createTestDispatcher(integrationName: string) {
     const instanceDir = getInstanceDir();
     const appAgentProviders = getExternalAppAgentProviders(instanceDir);
     const buffer: string[] = [];
@@ -471,7 +471,7 @@ async function createTestDispatcher() {
 
     const dispatcher = await createDispatcher("onboarding-test-runner", {
         appAgentProviders,
-        agents: { commands: ["dispatcher"] },
+        agents: { commands: ["dispatcher", integrationName] },
         explainer: { enabled: false },
         cache: { enabled: false },
         collectCommandResult: true,
